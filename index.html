@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO-experten — Syns du? Vi fixar det.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #1A1A1A;
+      --darkbrown:  #3D2C25;
+      --taupe:      #A89680;
+      --lightgray:  #E8E8E8;
+      --dustyrose:  #C4A5A5;
+      --lightrose:  #E8D5D5;
+      --coral:      #E87D7D;
+      --gold:       #B8A960;
+      --darkgray:   #5A5A5A;
+      --white:      #FAF9F7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(250,249,247,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--lightgray);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--coral); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--darkgray);
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--coral); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      background: linear-gradient(160deg, var(--white) 50%, var(--lightrose) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '+';
+      position: absolute;
+      top: 12%; left: 7%;
+      font-size: 5rem;
+      color: var(--dustyrose);
+      opacity: 0.35;
+      line-height: 1;
+    }
+
+    .hero::after {
+      content: '+';
+      position: absolute;
+      bottom: 15%; right: 8%;
+      font-size: 3.5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    .hero-inner { max-width: 760px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--coral);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--darkgray);
+      max-width: 520px;
+      margin: 0 auto 2.4rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--black);
+      border: 1.5px solid var(--black);
+      margin-left: 1rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--lightgray);
+    }
+
+    .divider span {
+      color: var(--dustyrose);
+      font-size: 1.2rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; }
+
+    .section-label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--coral);
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .services-text p {
+      color: var(--darkgray);
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: var(--lightrose);
+      border-radius: 3px;
+      padding: 1.6rem 1.4rem;
+      position: relative;
+    }
+
+    .service-card::before {
+      content: '+';
+      position: absolute;
+      top: 0.8rem; right: 1rem;
+      font-size: 1.4rem;
+      color: var(--dustyrose);
+      line-height: 1;
+    }
+
+    .service-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--darkgray);
+      line-height: 1.5;
+    }
+
+    /* ── HOW WE WORK ── */
+    .how { background: var(--black); color: var(--white); }
+
+    .how .section-title { color: var(--white); }
+    .how .section-label { color: var(--taupe); }
+
+    .how-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .how-intro {
+      font-size: 1.05rem;
+      color: var(--lightgray);
+      max-width: 580px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+    }
+
+    .step {
+      border: 1px solid #333;
+      border-radius: 3px;
+      padding: 2rem 1.6rem;
+      position: relative;
+    }
+
+    .step-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--coral);
+      opacity: 0.6;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: #999;
+      line-height: 1.55;
+    }
+
+    /* ── INSIGHT BAND ── */
+    .insight-band {
+      background: var(--dustyrose);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .insight-band .tag {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .insight-band blockquote {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 700;
+      color: var(--black);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.3;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--lightrose);
+      text-align: center;
+    }
+
+    .cta .section-title { max-width: 580px; margin: 0 auto 1.2rem; }
+
+    .cta p {
+      font-size: 1.05rem;
+      color: var(--darkgray);
+      max-width: 460px;
+      margin: 0 auto 2.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--darkbrown);
+      color: var(--taupe);
+      padding: 2.2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    .footer-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lightrose);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--coral); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .services-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+      .btn-secondary { margin-left: 0; margin-top: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">SEO<span>-experten</span></a>
+    <ul>
+      <li><a href="#tjanster">Tjänster</a></li>
+      <li><a href="#hur">Hur vi jobbar</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">SEO &amp; Digital marknadsföring · 2026</span>
+      <h1>Syns du på Google?<br /><em>Vi fixar det.</em></h1>
+      <p>Vi hjälper företag att klättra i sökresultaten — med strategi, snabba hack och äkta resultat. Inget flum.</p>
+      <a href="#kontakt" class="btn btn-primary">Kom igång</a>
+      <a href="#tjanster" class="btn btn-secondary">Se vad vi gör</a>
+    </div>
+  </section>
+
+  <div class="divider"><span>+</span></div>
+
+  <!-- SERVICES -->
+  <section class="services" id="tjanster">
+    <div class="services-inner">
+      <div class="services-text">
+        <span class="section-label">Vad vi erbjuder</span>
+        <h2 class="section-title">SEO som<br /><em>faktiskt funkar</em></h2>
+        <p>Vi kombinerar datadrivna strategier med praktiska, snabba åtgärder — så att du ser resultat utan att behöva vänta ett år.</p>
+        <p>Oavsett om du precis börjat din resa eller vill ta nästa steg, anpassar vi insatserna efter dina mål.</p>
+        <a href="#kontakt" class="btn btn-primary">Boka gratis rådgivning</a>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>SEO-optimering</h3>
+          <p>Teknisk SEO, on-page och länkbygge — allt som Google belönar.</p>
+        </div>
+        <div class="service-card">
+          <h3>SEO-strategi</h3>
+          <p>En långsiktig plan anpassad till din bransch och dina konkurrenter.</p>
+        </div>
+        <div class="service-card">
+          <h3>Snabba SEO-hack</h3>
+          <p>Konkreta åtgärder du kan ta redan i veckan för bättre ranking.</p>
+        </div>
+        <div class="service-card">
+          <h3>Digital rådgivning</h3>
+          <p>Hjälp att navigera AI, algoritmer och trender i 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>+</span></div>
+
+  <!-- HOW WE WORK -->
+  <section class="how" id="hur">
+    <div class="how-inner">
+      <span class="section-label">Hur vi jobbar</span>
+      <h2 class="section-title">Enkelt, <em>transparent</em> &amp; resultatorienterat</h2>
+      <p class="how-intro">Inga konstiga kontrakt, inga tomma löften. Vi jobbar nära dig, förklarar varje steg och mäter allt som spelar roll.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Analys</h3>
+          <p>Vi granskar din nuvarande synlighet, konkurrenter och möjligheter — gratis vid första mötet.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Strategi</h3>
+          <p>Vi sätter upp en realistisk plan med tydliga mål och prioriteringar.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Genomförande</h3>
+          <p>Vi implementerar åtgärderna — tekniskt, innehåll, och länkprofil.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <h3>Uppföljning</h3>
+          <p>Löpande rapporter och justeringar. Vi stopp aldrig optimera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT BAND -->
+  <div class="insight-band">
+    <div class="tag">Vecka Insikt</div>
+    <blockquote>"AI dödar inte SEO — det dödar lättjefullt innehåll."</blockquote>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta" id="kontakt">
+    <span class="section-label">Redo att synas?</span>
+    <h2 class="section-title">Vill du ha ett <em>gratis SEO-hack</em> för din sajt?</h2>
+    <p>Boka ett kort samtal — vi tittar på din sida och ger dig konkreta tips direkt. Utan krångel.</p>
+    <a href="mailto:hej@seo-experten.se" class="btn btn-primary">Kontakta oss</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="footer-logo" href="#">SEO<span>-experten</span></a>
+    <span>© 2026 SEO-experten · Alla rättigheter förbehållna</span>
+  </footer>
+
+</body>
+</html>
